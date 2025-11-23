@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@gati/ui": ["./packages/shared/ui/src"],
+      "@gati/ui/*": ["./packages/shared/ui/src/*"],
+      "@gati/utils": ["./packages/shared/utils/src"],
+      "@gati/utils/*": ["./packages/shared/utils/src/*"],
+      "@gati/types": ["./packages/shared/types/src"],
+      "@gati/types/*": ["./packages/shared/types/src/*"]
+    }
+  },
+  "include": ["packages"],
+  "references": [
+    { "path": "./packages/shared/ui" },
+    { "path": "./packages/shared/utils" },
+    { "path": "./packages/shared/types" },
+    { "path": "./packages/shell" }
+  ]
+}

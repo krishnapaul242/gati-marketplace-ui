@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gati Marketplace - Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #F9F9F9; color: #1C1C1C; }
+        
+        /* Navigation */
+        nav { background: white; border-bottom: 1px solid #E8E8E8; position: sticky; top: 0; z-index: 50; }
+        .nav-container { max-width: 1440px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1C1C1C; }
+        .logo img { height: 40px; width: 40px; }
+        .logo span { font-size: 20px; font-weight: 700; }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-link { padding: 8px 16px; font-size: 15px; font-weight: 500; color: #1C1C1C; text-decoration: none; border-radius: 8px; transition: background 0.2s; }
+        .nav-link:hover { background: #F3F3F3; }
+        .nav-link.active { background: #E6F4EA; color: #007F5C; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .search-input { width: 300px; padding: 12px 16px; border: 1px solid #E8E8E8; border-radius: 10px; font-size: 15px; }
+        .btn { padding: 12px 16px; border: none; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .btn-primary { background: #339900; color: white; }
+        .btn-primary:hover { background: #007F5C; }
+        .btn-subtle { background: #F3F3F3; color: #1C1C1C; border: 1px solid #E8E8E8; }
+        .btn-subtle:hover { background: #ECECEC; }
+        
+        /* Main Content */
+        main { max-width: 1440px; margin: 0 auto; padding: 32px 24px; }
+        
+        /* Hero */
+        .hero { text-align: center; padding: 64px 24px; }
+        .hero h1 { font-size: 32px; font-weight: 700; margin-bottom: 16px; }
+        .hero p { font-size: 18px; color: #666; margin-bottom: 32px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .hero-search { max-width: 600px; margin: 0 auto 24px; }
+        .hero-search input { width: 100%; padding: 16px; border: 1px solid #E8E8E8; border-radius: 10px; font-size: 16px; }
+        .hero-buttons { display: flex; gap: 12px; justify-content: center; }
+        .btn-lg { padding: 16px 24px; font-size: 16px; }
+        
+        /* Section */
+        .section { margin-top: 64px; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .section-title { font-size: 24px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+        .section-link { color: #339900; text-decoration: none; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+        .section-link:hover { color: #007F5C; }
+        
+        /* Grid */
+        .grid { display: grid; gap: 16px; }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        
+        /* Card */
+        .card { background: white; border: 1px solid #E8E8E8; border-radius: 12px; padding: 24px; transition: all 0.2s; }
+        .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: #D4D4D4; }
+        
+        /* Explore Card */
+        .explore-card { cursor: pointer; }
+        .explore-icon { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-center; font-size: 24px; margin-bottom: 16px; }
+        .explore-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .explore-card p { font-size: 13px; color: #666; }
+        
+        /* Module Card */
+        .module-card { display: flex; gap: 16px; }
+        .module-icon { font-size: 32px; }
+        .module-content { flex: 1; }
+        .module-header { display: flex; justify-content: between; align-items: start; margin-bottom: 8px; }
+        .module-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+        .module-meta { font-size: 13px; color: #666; }
+        .module-desc { font-size: 15px; margin: 12px 0; line-height: 1.5; }
+        .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+        .tag { padding: 4px 8px; background: #F3F3F3; border-radius: 6px; font-size: 13px; }
+        .module-stats { display: flex; gap: 24px; font-size: 13px; color: #666; }
+        .badge { padding: 4px 8px; background: #E6F4EA; color: #007F5C; border-radius: 6px; font-size: 13px; font-weight: 500; }
+        
+        /* Assistant Bubble */
+        .assistant-bubble { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; background: #339900; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; box-shadow: 0 4px 12px rgba(51, 153, 0, 0.3); transition: all 0.2s; }
+        .assistant-bubble:hover { transform: scale(1.1); background: #007F5C; }
+        .notification-dot { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; background: #EF4444; border-radius: 50%; animation: pulse 2s infinite; }
+        
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-4, .grid-3 { grid-template-columns: 1fr; }
+            .search-input { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="C:/Users/HP/.gemini/antigravity/brain/62accc7b-c49b-4da7-860e-f362307084e8/uploaded_image_1763911866539.png" alt="Gati">
+                <span>Gati</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Modules</a>
+                <a href="#" class="nav-link">Plugins</a>
+                <a href="#" class="nav-link">Models</a>
+                <a href="#" class="nav-link">Agents</a>
+                <a href="#" class="nav-link">Templates</a>
+                <a href="#" class="nav-link">Assistants</a>
+                <a href="#" class="nav-link">Insights</a>
+                <a href="#" class="nav-link">Docs</a>
+            </div>
+            <div class="nav-right">
+                <input type="text" class="search-input" placeholder="Search modules, plugins, models...">
+                <button class="btn btn-subtle">Dashboard</button>
+                <button class="btn btn-subtle">👤</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Build Faster with Gati</h1>
+            <p>Discover modules, plugins, models, and agents to accelerate your development. Everything you need to build modern applications.</p>
+            <div class="hero-search">
+                <input type="text" placeholder="Search for modules, plugins, models...">
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg">Explore Modules</button>
+                <button class="btn btn-subtle btn-lg">Go to Dashboard</button>
+            </div>
+        </section>
+
+        <!-- Explore Section -->
+        <section class="section">
+            <h2 class="section-title">Explore</h2>
+            <div class="grid grid-4">
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #DBEAFE;">📦</div>
+                    <h3>Modules</h3>
+                    <p>500+</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #E9D5FF;">🔌</div>
+                    <h3>Plugins</h3>
+                    <p>200+</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #D1FAE5;">🤖</div>
+                    <h3>Models</h3>
+                    <p>150+</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #FED7AA;">🤖</div>
+                    <h3>Agents</h3>
+                    <p>100+</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #FBCFE8;">📋</div>
+                    <h3>Templates</h3>
+                    <p>50+</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #FEF3C7;">✨</div>
+                    <h3>Assistants</h3>
+                    <p>25+</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #FECACA;">📊</div>
+                    <h3>Insights</h3>
+                    <p>Live</p>
+                </div>
+                <div class="card explore-card">
+                    <div class="explore-icon" style="background: #C7D2FE;">📚</div>
+                    <h3>Docs</h3>
+                    <p>Guides</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Modules -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">📈 Trending Modules</h2>
+                <a href="#" class="section-link">View all →</a>
+            </div>
+            <div class="grid grid-3">
+                <div class="card module-card">
+                    <div class="module-icon">🔐</div>
+                    <div class="module-content">
+                        <div class="module-header">
+                            <div>
+                                <h3 class="module-title">gati-auth</h3>
+                                <p class="module-meta">by Gati Core Team • v2.4.1</p>
+                            </div>
+                            <span class="badge">✓ Verified</span>
+                        </div>
+                        <p class="module-desc">Complete authentication and authorization module with JWT, OAuth2, and RBAC support</p>
+                        <div class="tags">
+                            <span class="tag">authentication</span>
+                            <span class="tag">security</span>
+                            <span class="tag">oauth</span>
+                        </div>
+                        <div class="module-stats">
+                            <span>📥 125,430</span>
+                            <span>⭐ 4.8</span>
+                            <span>MIT</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card module-card">
+                    <div class="module-icon">🐘</div>
+                    <div class="module-content">
+                        <div class="module-header">
+                            <div>
+                                <h3 class="module-title">gati-db-postgres</h3>
+                                <p class="module-meta">by Gati Core Team • v3.1.0</p>
+                            </div>
+                            <span class="badge">✓ Verified</span>
+                        </div>
+                        <p class="module-desc">PostgreSQL database connector with connection pooling, migrations, and query builder</p>
+                        <div class="tags">
+                            <span class="tag">database</span>
+                            <span class="tag">postgresql</span>
+                            <span class="tag">sql</span>
+                        </div>
+                        <div class="module-stats">
+                            <span>📥 98,250</span>
+                            <span>⭐ 4.9</span>
+                            <span>MIT</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card module-card">
+                    <div class="module-icon">⚡</div>
+                    <div class="module-content">
+                        <div class="module-header">
+                            <div>
+                                <h3 class="module-title">gati-cache-redis</h3>
+                                <p class="module-meta">by Gati Core Team • v1.8.2</p>
+                            </div>
+                            <span class="badge">✓ Verified</span>
+                        </div>
+                        <p class="module-desc">Redis caching module with automatic invalidation and distributed locking</p>
+                        <div class="tags">
+                            <span class="tag">cache</span>
+                            <span class="tag">redis</span>
+                            <span class="tag">performance</span>
+                        </div>
+                        <div class="module-stats">
+                            <span>📥 76,540</span>
+                            <span>⭐ 4.7</span>
+                            <span>MIT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Assistant Bubble -->
+    <div class="assistant-bubble" onclick="alert('Assistant chat would open here! This is a preview - the full React app has a working chat drawer.')">
+        💬
+        <div class="notification-dot"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "gati-marketplace-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gati Marketplace & Registri Developer Platform - Microfrontend Architecture",
+  "scripts": {
+    "dev:all": "pnpm --parallel --filter \"./packages/**\" dev",
+    "dev:shell": "pnpm --filter shell dev",
+    "dev:mf-modules": "pnpm --filter mf-modules dev",
+    "dev:mf-plugins": "pnpm --filter mf-plugins dev",
+    "dev:mf-models": "pnpm --filter mf-models dev",
+    "dev:mf-agents": "pnpm --filter mf-agents dev",
+    "dev:mf-templates": "pnpm --filter mf-templates dev",
+    "dev:mf-assistants": "pnpm --filter mf-assistants dev",
+    "dev:mf-insights": "pnpm --filter mf-insights dev",
+    "dev:mf-dashboard": "pnpm --filter mf-dashboard dev",
+    "build:shared": "pnpm --filter \"./packages/shared/**\" build",
+    "build:all": "pnpm -r build",
+    "type-check": "pnpm -r type-check",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
