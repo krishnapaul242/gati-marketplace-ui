@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   presets: [require('../shared/ui/tailwind.config.js')],
   content: [
     './index.html',
